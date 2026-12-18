@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS Windows PC</title>
+
+<style>
+* {
+ box-sizing: border-box;
+}
+
+body {
+ margin: 0;
+ font-family: Arial, sans-serif;
+ color: white;
+ overflow: hidden;
+}
+
+.desktop {
+ height: 100vh;
+ background: radial-gradient(circle at 70% 30%, #1688df, #0753ad, #07112e);
+ padding: 15px;
+}
+
+.logo {
+ position: absolute;
+ top: 42%;
+ left: 50%;
+ transform: translate(-50%,-50%);
+ text-align: center;
+ font-size: 45px;
+ font-weight: bold;
+}
+
+.icons {
+ display: grid;
+ grid-template-columns: 85px 85px;
+ gap: 15px;
+}
+
+.app {
+ background: transparent;
+ border: 0;
+ color: white;
+ padding: 10px;
+ cursor: pointer;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ gap: 8px;
+}
+
+.emoji {
+ font-size: 32px;
+}
+
+.taskbar {
+ position: fixed;
+ bottom: 0;
+ left: 0;
+ width: 100%;
+ height: 55px;
+ background: #10182bdc;
+ display: flex;
+ align-items: center;
+ justify-content: space-around;
+}
+
+.taskbar button {
+ background: transparent;
+ border: 0;
+ color: white;
+ font-size: 22px;
+}
+
+.window {
+ position: fixed;
+ top: 50%;
+ left: 50%;
+ transform: translate(-50%,-50%);
+ width: 90%;
+ max-width: 600px;
+ background: #101b36;
+ border: 1px solid #6079a8;
+ border-radius: 12px;
+ padding: 18px;
+}
+
+.hidden {
+ display: none;
+}
+
+.close {
+ float: right;
+ background: #d33;
+ color: white;
+ border: 0;
+ padding: 6px 12px;
+}
+
+.item {
+ display: block;
+ padding: 13px;
+ margin: 8px 0;
+ background: #263b62;
+ color: white;
+ border: 0;
+ width: 100%;
+ text-align: left;
+ border-radius: 7px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="desktop">
+
+<div class="logo">
+NEXUS
+<div style="font-size:20px">Windows PC</div>
+</div>
+
+<div class="icons">
+
+<button class="app" onclick="abrir('arquivos')">
+<span class="emoji">📁</span>
+Arquivos
+</button>
+
+<button class="app" onclick="abrir('apps')">
+<span class="emoji">🌐</span>
+Aplicativos
+</button>
+
+<button class="app" onclick="abrir('remote')">
+<span class="emoji">🖥️</span>
+PC Remoto
+</button>
+
+<button class="app" onclick="abrir('config')">
+<span class="emoji">⚙️</span>
+Configurações
+</button>
+
+</div>
+
+</div>
+
+<div id="arquivos" class="window hidden">
+<button class="close" onclick="fechar()">X</button>
+<h2>📁 Explorador de arquivos</h2>
+<input type="file" multiple>
+<p>Selecione arquivos do seu dispositivo.</p>
+</div>
+
+<div id="apps" class="window hidden">
+<button class="close" onclick="fechar()">X</button>
+<h2>Aplicativos</h2>
+
+<button class="item" onclick="site('https://www.google.com/chrome/')">
+🌐 Google Chrome
+</button>
+
+<button class="item" onclick="site('https://create.roblox.com/')">
+🎮 Roblox Studio
+</button>
+
+<button class="item" onclick="site('https://www.blockbench.net/')">
+🧊 Blockbench
+</button>
+</div>
+
+<div id="remote" class="window hidden">
+<button class="close" onclick="fechar()">X</button>
+<h2>🖥️ NEXUS Remote PC</h2>
+<p>Gateway RDP ainda não configurado.</p>
+<p>Uma máquina Windows remota será necessária.</p>
+</div>
+
+<div id="config" class="window hidden">
+<button class="close" onclick="fechar()">X</button>
+<h2>⚙️ Configurações</h2>
+<p>NEXUS Windows PC v0.1</p>
+<p>Idioma: Português</p>
+<p>Internet: conexão do navegador</p>
+</div>
+
+<div class="taskbar">
+<button onclick="abrir('apps')">⊞</button>
+<button onclick="abrir('arquivos')">📁</button>
+<span id="clock">00:00</span>
+</div>
+
+<script>
+function abrir(id) {
+ fechar();
+ document.getElementById(id).classList.remove('hidden');
+}
+
+function fechar() {
+ document.querySelectorAll('.window').forEach(w => {
+  w.classList.add('hidden');
+ });
+}
+
+function site(url) {
+ window.open(url,'_blank');
+}
+
+function relogio() {
+ document.getElementById('clock').textContent =
+ new Date().toLocaleTimeString('pt-BR',{
+ hour:'2-digit',
+ minute:'2-digit'
+ });
+}
+
+relogio();
+setInterval(relogio,1000);
+</script>
+
+</body>
+</html>
